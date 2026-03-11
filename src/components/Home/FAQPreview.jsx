@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function FAQPreview() {
   const faqs = [
@@ -33,10 +34,16 @@ export default function FAQPreview() {
   const [active, setActive] = useState(null);
 
   return (
-    <section className="w-full py-20 px-6 bg-white">
+    <section id="faq" className="w-full py-20 px-6 bg-white">
       <div className="max-w-4xl mx-auto">
         {/* Title */}
-        <div className="text-center mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          viewport={{ once: true, amount: 0.5 }}
+          className="text-center mb-16"
+        >
           <h2 className="text-2xl md:text-3xl tracking-[0.1em] font-semibold text-[#2f4f3f]">
             FREQUENTLY ASKED QUESTIONS
           </h2>
@@ -47,37 +54,68 @@ export default function FAQPreview() {
             Have questions about our products, services, or delivery? Find quick
             answers to the most common questions from our wellness community.
           </p>
-        </div>
+        </motion.div>
 
         {/* FAQ List */}
         <div className="space-y-6">
-          {faqs.map((faq, index) => (
-            <div key={index} className="border-b border-[#2f4f3f]/20 pb-4">
-              <button
-                onClick={() => setActive(active === index ? null : index)}
-                className="w-full text-left flex justify-between items-center text-sm md:text-base text-[#2f4f3f]"
+          {faqs.map((faq, index) => {
+            const isOpen = active === index;
+
+            return (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+                viewport={{ once: true, amount: 0.5 }}
+                className="border-b border-[#2f4f3f]/20 pb-4"
               >
-                {faq.q}
+                <button
+                  onClick={() => setActive(isOpen ? null : index)}
+                  className="w-full text-left flex justify-between items-center text-sm md:text-base text-[#2f4f3f]"
+                >
+                  {faq.q}
 
-                <span className="text-xl">{active === index ? "−" : "+"}</span>
-              </button>
+                  <motion.span
+                    animate={{ rotate: isOpen ? 180 : 0 }}
+                    transition={{ duration: 0.3 }}
+                    className="text-xl"
+                  >
+                    +
+                  </motion.span>
+                </button>
 
-              {active === index && (
-                <p className="text-sm text-[#2f4f3f]/70 mt-3 leading-relaxed">
-                  {faq.a}
-                </p>
-              )}
-            </div>
-          ))}
+                <AnimatePresence>
+                  {isOpen && (
+                    <motion.p
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35 }}
+                      className="text-sm text-[#2f4f3f]/70 mt-3 leading-relaxed overflow-hidden"
+                    >
+                      {faq.a}
+                    </motion.p>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* Support text */}
-        <div className="text-center mt-16">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
+          viewport={{ once: true, amount: 0.5 }}
+          className="text-center mt-16"
+        >
           <p className="text-sm text-[#2f4f3f]/80">
             Still have questions? Our support team is here to help. Reach out
             and we'll respond within 24 business hours.
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

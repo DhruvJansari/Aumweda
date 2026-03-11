@@ -1,4 +1,20 @@
+"use client";
+
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import TransitionLink from "../TransitionLink";
+
 export default function WellnessGuidance() {
+  const ref = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  // Parallax movement
+  const y = useTransform(scrollYProgress, [0, 1], [80, -80]);
+
   const services = [
     {
       title: "Product Consultation",
@@ -15,19 +31,28 @@ export default function WellnessGuidance() {
   ];
 
   return (
-    <section className="w-full py-20 px-6 bg-[#f6f8f6]">
+    <section
+      id="wellness-guidance"
+      ref={ref}
+      className="w-full py-20 px-6 bg-[#f6f8f6] overflow-hidden"
+    >
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
-        {/* Image */}
-        <div className="overflow-hidden">
+        {/* Parallax Image */}
+        <motion.div style={{ y }} className="overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=1600&auto=format&fit=crop"
             alt="Wellness Guidance"
-            className="w-full h-[420px] object-cover"
+            className="w-full h-[420px] object-cover scale-105"
           />
-        </div>
+        </motion.div>
 
         {/* Content */}
-        <div>
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true, amount: 0.5 }}
+        >
           <h2 className="text-2xl md:text-3xl font-semibold tracking-[0.1em] text-[#2f4f3f]">
             WELLNESS, DELIVERED TO YOU
           </h2>
@@ -47,10 +72,17 @@ export default function WellnessGuidance() {
             your everyday routine.
           </p>
 
-          {/* Services List */}
+          {/* Services */}
           <div className="space-y-4 mb-8">
             {services.map((service, index) => (
-              <div key={index} className="flex gap-4">
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.2 }}
+                viewport={{ once: true, amount: 0.5 }}
+                className="flex gap-4"
+              >
                 <div className="w-2 h-2 bg-[#2f4f3f] mt-2"></div>
 
                 <div>
@@ -62,22 +94,29 @@ export default function WellnessGuidance() {
                     {service.desc}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* CTA */}
-          <button className="px-8 py-3 border border-[#2f4f3f] text-sm tracking-[0.1em] uppercase text-[#2f4f3f] hover:bg-[#2f4f3f] hover:text-white transition">
-            Get Wellness Advice
-          </button>
+          <TransitionLink href="/about#contact" className="inline-block">
+            <motion.span
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              viewport={{ once: true, amount: 0.5 }}
+              className="px-8 py-3 border border-[#2f4f3f] text-sm tracking-[0.1em] uppercase text-[#2f4f3f] hover:bg-[#2f4f3f] hover:text-white transition"
+            >
+              Get Wellness Advice
+            </motion.span>
+          </TransitionLink>
 
-          {/* Service Promise */}
           <p className="text-xs text-[#2f4f3f]/60 mt-6 leading-relaxed">
             At Aumveda Wellness, your health is our highest priority. We are
             committed to delivering products and services that are safe,
             genuine, and aligned with the principles of holistic wellness.
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

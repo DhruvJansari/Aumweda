@@ -1,3 +1,7 @@
+"use client";
+
+import { motion } from "framer-motion";
+
 export default function WhatWeStandFor() {
   const values = [
     {
@@ -27,37 +31,47 @@ export default function WhatWeStandFor() {
   ];
 
   return (
-    <section className="w-full bg-white">
+    <section id="ourstands" className="w-full bg-white">
       {/* Title */}
-      <div className="text-center py-24 px-6 max-w-6xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true, amount: 0.4 }}
+        className="text-center py-16 md:py-24 px-6 max-w-6xl mx-auto"
+      >
         <p className="text-xs tracking-[0.35em] uppercase text-[#2f4f3f]/70 mb-4">
           Our Philosophy
         </p>
 
-        <h2 className="text-3xl md:text-4xl font-semibold tracking-[0.1em] text-[#2f4f3f]">
+        <h2 className="text-2xl md:text-4xl font-semibold tracking-[0.1em] text-[#2f4f3f]">
           What We Stand For
         </h2>
 
         <div className="w-20 h-[1px] bg-[#2f4f3f]/30 mx-auto mt-6"></div>
-      </div>
+      </motion.div>
 
       {/* Values */}
       {values.map((item, index) => (
-        <div
+        <motion.div
           key={index}
-          className={`relative py-20 px-6 ${
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.35 }}
+          className={`relative py-16 md:py-20 px-6 ${
             index % 2 === 0 ? "bg-[#f6f8f6]" : "bg-white"
           }`}
         >
-          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 md:gap-16 items-center">
             {/* Decorative number */}
-            <span className="absolute left-6 md:left-10 top-10 text-[120px] font-semibold text-[#2f4f3f]/5 select-none">
+            <span className="absolute left-4 md:left-10 top-6 md:top-10 text-[70px] md:text-[120px] font-semibold text-[#2f4f3f]/10 select-none">
               0{index + 1}
             </span>
 
             {/* Title */}
             <div className="relative z-10">
-              <h3 className="text-2xl md:text-3xl font-semibold text-[#2f4f3f] tracking-[0.08em]">
+              <h3 className="text-xl md:text-3xl font-semibold text-[#2f4f3f] tracking-[0.08em]">
                 {item.title}
               </h3>
 
@@ -72,15 +86,21 @@ export default function WhatWeStandFor() {
             </div>
           </div>
 
-          {/* Decorative Image Block */}
-          <div className="absolute bottom-6 right-10 hidden md:block">
+          {/* Decorative Image */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.3 }}
+            viewport={{ once: true }}
+            className="mt-10 md:mt-0 md:absolute md:bottom-6 md:right-10 flex justify-center md:block"
+          >
             <img
               src={item.image}
               alt=""
-              className="w-40 h-40 object-cover shadow-md border border-[#2f4f3f]/10"
+              className="w-28 h-28 md:w-40 md:h-40 object-cover shadow-md border border-[#2f4f3f]/10"
             />
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       ))}
     </section>
   );

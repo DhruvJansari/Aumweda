@@ -1,3 +1,7 @@
+"use client";
+
+import { motion } from "framer-motion";
+
 export default function ProductCategories() {
   const categories = [
     {
@@ -32,10 +36,30 @@ export default function ProductCategories() {
     },
   ];
 
+  const container = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: 0.15,
+      },
+    },
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 40 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+  };
+
   return (
-    <section className="w-full py-20 px-6 bg-[#eef3ef]">
+    <section id="categories" className="w-full py-20 px-6 bg-[#eef3ef]">
       {/* Section Title */}
-      <div className="text-center max-w-2xl mx-auto mb-14">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+        viewport={{ once: true }}
+        className="text-center max-w-2xl mx-auto mb-14"
+      >
         <h2 className="text-2xl md:text-3xl tracking-[0.1em] font-semibold text-[#2f4f3f]">
           OUR PRODUCT CATEGORIES
         </h2>
@@ -47,30 +71,45 @@ export default function ProductCategories() {
           eco-friendly wellness products designed to support a healthier
           lifestyle.
         </p>
-      </div>
+      </motion.div>
 
       {/* Category Grid */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true, amount: 0.6 }}
+        className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
         {categories.map((cat, index) => (
-          <div
+          <motion.div
             key={index}
+            variants={item}
+            whileHover={{ y: -8 }}
             className="relative group overflow-hidden cursor-pointer"
           >
-            <img
+            <motion.img
               src={cat.image}
               alt={cat.name}
-              className="w-full h-[260px] object-cover transition duration-700 group-hover:scale-110"
+              className="w-full h-[260px] object-cover"
+              whileHover={{ scale: 1.1 }}
+              transition={{ duration: 0.6 }}
             />
 
-            {/* herbal overlay */}
+            {/* Overlay */}
             <div className="absolute inset-0 bg-[#2f4f3f]/35 flex items-center justify-center transition group-hover:bg-[#2f4f3f]/45">
-              <h3 className="text-white text-md tracking-[0.1em] font-semibold">
+              <motion.h3
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="text-white text-md tracking-[0.1em] font-semibold"
+              >
                 {cat.name}
-              </h3>
+              </motion.h3>
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }

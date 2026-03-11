@@ -1,7 +1,30 @@
+"use client";
+
+import TransitionLink from "@/components/TransitionLink";
+import { motion } from "framer-motion";
+
 export default function Footer() {
+  const links = [
+    { name: "Home", href: "/" },
+    { name: "About", href: "/about" },
+  ];
+
+  const socials = [
+    { name: "Instagram", href: "#" },
+    { name: "Facebook", href: "#" },
+    { name: "YouTube", href: "#" },
+    { name: "LinkedIn", href: "#" },
+  ];
+
   return (
-    <footer className="w-full bg-[#2f4f3f] text-white py-16 px-6">
-      <div className="max-w-6xl mx-auto grid md:grid-cols-4 gap-10">
+    <footer className="w-full bg-[#2f4f3f] text-white py-16 px-6 overflow-hidden">
+      <motion.div
+        initial={{ opacity: 0, y: 60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+        viewport={{ once: true, amount: 0.5 }}
+        className="max-w-6xl mx-auto grid md:grid-cols-4 gap-10"
+      >
         {/* Brand */}
         <div>
           <h3 className="text-lg tracking-[0.1em] font-semibold mb-4">
@@ -22,8 +45,17 @@ export default function Footer() {
           </h4>
 
           <ul className="space-y-2 text-sm text-white/80">
-            <li>Home</li>
-            <li>About</li>
+            {links.map((link, i) => (
+              <li key={i}>
+                <TransitionLink href={link.href}>
+                  <span className="relative inline-block group cursor-pointer">
+                    {link.name}
+
+                    <span className="absolute left-0 bottom-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full"></span>
+                  </span>
+                </TransitionLink>
+              </li>
+            ))}
           </ul>
         </div>
 
@@ -34,7 +66,16 @@ export default function Footer() {
           </h4>
 
           <ul className="space-y-2 text-sm text-white/80">
-            <li>support@aumvedawellness.com</li>
+            <li>
+              <a
+                href="mailto:support@aumvedawellness.com"
+                className="relative group inline-block"
+              >
+                support@aumvedawellness.com
+                <span className="absolute left-0 bottom-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full"></span>
+              </a>
+            </li>
+
             <li>Monday – Saturday</li>
             <li>9:00 AM – 6:00 PM IST</li>
           </ul>
@@ -44,9 +85,13 @@ export default function Footer() {
               Business Enquiries
             </h4>
 
-            <p className="text-sm text-white/80">
+            <a
+              href="mailto:partnerships@aumvedawellness.com"
+              className="text-sm text-white/80 relative group inline-block"
+            >
               partnerships@aumvedawellness.com
-            </p>
+              <span className="absolute left-0 bottom-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full"></span>
+            </a>
           </div>
         </div>
 
@@ -55,18 +100,34 @@ export default function Footer() {
           <h4 className="text-sm uppercase tracking-[0.1em] mb-4">Follow Us</h4>
 
           <ul className="space-y-2 text-sm text-white/80">
-            <li>Instagram</li>
-            <li>Facebook</li>
-            <li>YouTube</li>
-            <li>LinkedIn</li>
+            {socials.map((social, i) => (
+              <li key={i}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  className="relative inline-block group hover:text-white"
+                >
+                  {social.name}
+
+                  {/* underline animation */}
+                  <span className="absolute left-0 bottom-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full"></span>
+                </a>
+              </li>
+            ))}
           </ul>
         </div>
-      </div>
+      </motion.div>
 
       {/* Bottom */}
-      <div className="border-t border-white/20 mt-12 pt-6 text-center text-xs text-white/70">
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ delay: 0.4 }}
+        viewport={{ once: true, amount: 0.5 }}
+        className="border-t border-white/20 mt-12 pt-6 text-center text-xs text-white/70"
+      >
         © {new Date().getFullYear()} Aumveda Wellness LLP. All rights reserved.
-      </div>
+      </motion.div>
     </footer>
   );
 }

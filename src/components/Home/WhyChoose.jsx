@@ -1,7 +1,10 @@
+"use client";
+
 import { FaLeaf } from "react-icons/fa";
 import { GiMeditation } from "react-icons/gi";
 import { FaGlobeAsia } from "react-icons/fa";
 import { FaBoxOpen } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 export default function WhyChoose() {
   const features = [
@@ -27,10 +30,30 @@ export default function WhyChoose() {
     },
   ];
 
+  const container = {
+    hidden: {},
+    show: {
+      transition: {
+        staggerChildren: 0.2,
+      },
+    },
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 40 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+  };
+
   return (
-    <section className="w-full py-15 px-6 bg-[#f6f8f6]">
+    <section id="whychoose" className="w-full py-15 px-6 bg-[#f6f8f6]">
       {/* Section Title */}
-      <div className="text-center max-w-2xl mx-auto mb-14">
+      <motion.div
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+        viewport={{ once: true, amount: 0.5 }}
+        className="text-center max-w-2xl mx-auto mb-14"
+      >
         <h2 className="text-2xl md:text-3xl tracking-[0.1em] font-semibold text-[#2f4f3f]">
           WHY CHOOSE AUMVEDA
         </h2>
@@ -41,33 +64,46 @@ export default function WhyChoose() {
           Every product we offer is thoughtfully selected to support your
           journey toward health, balance, and sustainable living.
         </p>
-      </div>
+      </motion.div>
 
       {/* Feature Grid */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        {features.map((item, index) => {
-          const Icon = item.icon;
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="show"
+        viewport={{ once: true }}
+        className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+      >
+        {features.map((itemData, index) => {
+          const Icon = itemData.icon;
 
           return (
-            <div
+            <motion.div
               key={index}
-              className="text-center p-7 border border-[#2f4f3f]/15 hover:border-[#2f4f3f]/40 transition duration-300 hover:-translate-y-1 bg-white"
+              variants={item}
+              whileHover={{ y: -8 }}
+              className="text-center p-7 border border-[#2f4f3f]/15 hover:border-[#2f4f3f]/40 transition duration-300 bg-white"
             >
               <div className="flex justify-center mb-4">
-                <Icon className="text-3xl text-[#2f4f3f]" />
+                <motion.div
+                  whileHover={{ rotate: 8, scale: 1.1 }}
+                  transition={{ type: "spring", stiffness: 200 }}
+                >
+                  <Icon className="text-3xl text-[#2f4f3f]" />
+                </motion.div>
               </div>
 
               <h3 className="text-sm font-semibold tracking-wide mb-3 text-[#2f4f3f]">
-                {item.title}
+                {itemData.title}
               </h3>
 
               <p className="text-xs text-[#2f4f3f]/70 leading-relaxed">
-                {item.desc}
+                {itemData.desc}
               </p>
-            </div>
+            </motion.div>
           );
         })}
-      </div>
+      </motion.div>
     </section>
   );
 }
