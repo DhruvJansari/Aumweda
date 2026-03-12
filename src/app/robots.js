@@ -1,3 +1,5 @@
+import { siteConfig } from "@/lib/siteConfig";
+
 export default function robots() {
   return {
     rules: [
@@ -7,5 +9,6 @@ export default function robots() {
       },
     ],
     sitemap: `${siteConfig.url}/sitemap.xml`,
+    host: siteConfig.url,
   };
 }
