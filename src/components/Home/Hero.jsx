@@ -3,6 +3,7 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 import "swiper/css";
 import TransitionLink from "../TransitionLink";
@@ -10,22 +11,25 @@ import TransitionLink from "../TransitionLink";
 export default function Hero() {
   const slides = [
     {
-      title: "ROOT YOURSELF IN NATURE",
+      title: "Root Yourself in Nature",
       subtitle: "Rise in Wellness",
       image:
         "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=2070&auto=format&fit=crop",
+      alt: "Organic Ayurvedic herbs and natural wellness ingredients",
     },
     {
-      title: "AYURVEDA FOR MODERN LIFE",
+      title: "Ayurveda for Modern Life",
       subtitle: "Ancient wisdom for everyday wellness",
       image:
         "https://images.unsplash.com/photo-1612817288484-6f916006741a?q=80&w=2070&auto=format&fit=crop",
+      alt: "Ayurvedic herbal powders and natural medicine",
     },
     {
-      title: "ORGANIC LIVING STARTS HERE",
+      title: "Organic Living Starts Here",
       subtitle: "Pure ingredients. Sustainable choices.",
       image:
         "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=2070&auto=format&fit=crop",
+      alt: "Organic wellness products and Ayurvedic ingredients",
     },
   ];
 
@@ -43,15 +47,21 @@ export default function Hero() {
         {slides.map((slide, index) => (
           <SwiperSlide key={index}>
             <div className="relative w-full h-full overflow-hidden">
-              {/* Animated Image */}
-              <motion.img
-                src={slide.image}
-                alt=""
-                className="w-full h-full object-cover"
+              {/* Background Image */}
+              <motion.div
                 initial={{ scale: 1.2 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 7, ease: "easeOut" }}
-              />
+                className="absolute inset-0"
+              >
+                <Image
+                  src={slide.image}
+                  alt={slide.alt}
+                  fill
+                  priority={index === 0}
+                  className="object-cover"
+                />
+              </motion.div>
 
               {/* Overlay */}
               <div className="absolute inset-0 bg-black/25"></div>
@@ -68,14 +78,26 @@ export default function Hero() {
                     {slide.subtitle}
                   </motion.p>
 
-                  <motion.h1
-                    initial={{ opacity: 0, y: 40 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1 }}
-                    className="text-3xl md:text-6xl font-thin tracking-[0.1em]"
-                  >
-                    {slide.title}
-                  </motion.h1>
+                  {/* Only first slide uses H1 */}
+                  {index === 0 ? (
+                    <motion.h1
+                      initial={{ opacity: 0, y: 40 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 1 }}
+                      className="text-3xl md:text-6xl font-thin tracking-[0.1em]"
+                    >
+                      {slide.title}
+                    </motion.h1>
+                  ) : (
+                    <motion.h2
+                      initial={{ opacity: 0, y: 40 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 1 }}
+                      className="text-3xl md:text-6xl font-thin tracking-[0.1em]"
+                    >
+                      {slide.title}
+                    </motion.h2>
+                  )}
 
                   <motion.p
                     initial={{ opacity: 0 }}
@@ -83,9 +105,9 @@ export default function Hero() {
                     transition={{ delay: 0.6 }}
                     className="text-sm md:text-base text-white/90 mt-6 max-w-xl mx-auto leading-relaxed"
                   >
-                    Welcome to Aumveda Wellness — India's trusted e-commerce
-                    destination for Ayurveda, organic living, and holistic
-                    health.
+                    Discover authentic Ayurvedic products, organic wellness
+                    solutions, herbal remedies, and holistic health guidance at
+                    Aumveda Wellness.
                   </motion.p>
 
                   <motion.div

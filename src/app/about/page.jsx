@@ -6,10 +6,11 @@ import OurStory from "@/components/About/OurStory";
 import WhatWeStandFor from "@/components/About/WhatWeStandFor";
 
 export const metadata = {
-  title: "About Aumveda Wellness",
+  title: "About Aumveda Wellness LLP | Ayurvedic Wellness Brand",
   description:
-    "Learn about Aumveda Wellness LLP, our mission to bring authentic Ayurveda, organic wellness products, and holistic living to modern lifestyles.",
+    "Learn about Aumveda Wellness LLP, our journey to promote authentic Ayurveda, organic wellness products, natural healing, and holistic health for modern lifestyles.",
 };
+
 export default function AboutPage() {
   return (
     <>

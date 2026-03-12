@@ -8,11 +8,18 @@ import WellnessStrip from "@/components/Home/WellnessStrip";
 import WhyChoose from "@/components/Home/WhyChoose";
 
 export const metadata = {
-  title: "Organic Ayurvedic Wellness Products",
+  title: "Ayurvedic & Organic Wellness Products | Aumveda Wellness LLP",
   description:
-    "Explore authentic Ayurvedic products, organic wellness solutions, and holistic living with Aumveda Wellness LLP.",
+    "Aumveda Wellness LLP offers authentic Ayurvedic products, organic wellness solutions, herbal remedies, and holistic lifestyle guidance inspired by ancient Ayurvedic wisdom.",
+  keywords: [
+    "Ayurvedic products",
+    "organic wellness",
+    "herbal remedies",
+    "holistic health",
+    "Ayurveda India",
+    "natural wellness products",
+  ],
 };
-
 export default function Home() {
   return (
     <>
