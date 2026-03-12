@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 
 export default function FoundingValues() {
   const ref = useRef(null);
@@ -73,57 +73,7 @@ export default function FoundingValues() {
         {/* Cards */}
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 perspective-[1200px]">
           {values.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 80 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              viewport={{ once: true, amount: 0.5 }}
-              className="group h-[260px] relative"
-              style={{ perspective: 1200 }}
-            >
-              <motion.div
-                className="relative w-full h-full"
-                style={{ transformStyle: "preserve-3d" }}
-                whileHover={{ rotateY: 180 }}
-                transition={{ duration: 0.7, ease: "easeInOut" }}
-              >
-                {/* FRONT */}
-                <div
-                  className="absolute inset-0 bg-white border border-[#2f4f3f]/10 p-10 text-center shadow-sm"
-                  style={{
-                    backfaceVisibility: "hidden",
-                  }}
-                >
-                  <span className="absolute top-4 left-4 text-[80px] font-semibold text-[#2f4f3f]/5 select-none">
-                    {item.number}
-                  </span>
-
-                  <div className="text-3xl font-semibold text-[#2f4f3f]/40 mb-6">
-                    {item.number}
-                  </div>
-
-                  <h3 className="text-sm uppercase tracking-[0.25em] text-[#2f4f3f] mb-4">
-                    {item.title}
-                  </h3>
-
-                  <div className="w-10 h-[1px] bg-[#2f4f3f]/30 mx-auto mb-5"></div>
-
-                  <p className="text-xs text-[#2f4f3f]/70">{item.desc}</p>
-                </div>
-
-                {/* BACK */}
-                <div
-                  className="absolute inset-0 bg-[#2f4f3f] text-white flex items-center justify-center p-10 text-center"
-                  style={{
-                    transform: "rotateY(180deg)",
-                    backfaceVisibility: "hidden",
-                  }}
-                >
-                  <p className="text-sm leading-relaxed">{item.detail}</p>
-                </div>
-              </motion.div>
-            </motion.div>
+            <FlipCard key={index} item={item} />
           ))}
         </div>
       </div>
@@ -136,5 +86,73 @@ export default function FoundingValues() {
         VALUES
       </motion.span>
     </section>
+  );
+}
+
+/* =========================
+   Flip Card Component
+========================= */
+
+function FlipCard({ item }) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 80 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4 }}
+      viewport={{ once: true, amount: 0.5 }}
+      className="h-[260px] relative"
+      style={{ perspective: 1200 }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <motion.div
+        animate={{ rotateY: hovered ? 180 : 0 }}
+        transition={{ duration: 0.7, ease: "easeInOut" }}
+        className="relative w-full h-full"
+        style={{
+          transformStyle: "preserve-3d",
+          willChange: "transform",
+        }}
+      >
+        {/* FRONT */}
+        <div
+          className="absolute inset-0 bg-white border border-[#2f4f3f]/10 p-10 text-center shadow-sm"
+          style={{
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+          }}
+        >
+          <span className="absolute top-4 left-4 text-[80px] font-semibold text-[#2f4f3f]/5 select-none">
+            {item.number}
+          </span>
+
+          <div className="text-3xl font-semibold text-[#2f4f3f]/40 mb-6">
+            {item.number}
+          </div>
+
+          <h3 className="text-sm uppercase tracking-[0.25em] text-[#2f4f3f] mb-4">
+            {item.title}
+          </h3>
+
+          <div className="w-10 h-[1px] bg-[#2f4f3f]/30 mx-auto mb-5"></div>
+
+          <p className="text-xs text-[#2f4f3f]/70">{item.desc}</p>
+        </div>
+
+        {/* BACK */}
+        <div
+          className="absolute inset-0 bg-[#2f4f3f] text-white flex items-center justify-center p-10 text-center"
+          style={{
+            transform: "rotateY(180deg)",
+            backfaceVisibility: "hidden",
+            WebkitBackfaceVisibility: "hidden",
+          }}
+        >
+          <p className="text-sm leading-relaxed">{item.detail}</p>
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }

@@ -2,6 +2,7 @@
 
 import TransitionLink from "@/components/TransitionLink";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 export default function Footer() {
   const links = [
@@ -27,9 +28,25 @@ export default function Footer() {
       >
         {/* Brand */}
         <div>
-          <h3 className="text-lg tracking-[0.1em] font-semibold mb-4">
-            AUMVEDA WELLNESS
-          </h3>
+          <motion.div
+            initial={{ scale: 0.8, opacity: 0 }}
+            whileInView={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="flex items-center gap-3 mb-4"
+          >
+            <Image
+              src="/logo1.png"
+              alt="Aumveda Logo"
+              width={40}
+              height={40}
+              className="object-contain"
+            />
+
+            <h3 className="text-lg tracking-[0.1em] font-semibold">
+              AUMVEDA WELLNESS
+            </h3>
+          </motion.div>
 
           <p className="text-sm text-white/80 leading-relaxed">
             Root yourself in nature. Rise in wellness. Aumveda Wellness connects

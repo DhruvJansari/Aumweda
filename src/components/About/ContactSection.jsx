@@ -80,29 +80,46 @@ export default function ContactSection() {
 
   /* submit */
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!validateForm()) return;
 
     setLoading(true);
 
-    setTimeout(() => {
-      setLoading(false);
-
-      showToast(
-        "success",
-        "Your message has been sent successfully. We'll contact you soon.",
-      );
-
-      setForm({
-        name: "",
-        email: "",
-        phone: "",
-        type: "General Enquiry",
-        message: "",
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(form),
       });
-    }, 1200);
+
+      const data = await res.json();
+
+      if (data.success) {
+        showToast(
+          "success",
+          "Your message has been sent successfully. We'll contact you soon.",
+        );
+
+        setForm({
+          name: "",
+          email: "",
+          phone: "",
+          type: "General Enquiry",
+          message: "",
+        });
+      } else {
+        showToast("error", "Something went wrong. Please try again.");
+      }
+    } catch (error) {
+      console.l;
+      showToast("error", "Unable to send message.");
+    }
+
+    setLoading(false);
   };
 
   return (
