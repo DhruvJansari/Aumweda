@@ -51,22 +51,22 @@ export default function ProductCategories() {
   };
 
   return (
-    <section id="categories" className="w-full py-20 px-6 bg-[#eef3ef]">
+    <section id="categories" className="w-full py-16 px-4 sm:px-6 bg-[#eef3ef]">
       {/* Section Title */}
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
         viewport={{ once: true }}
-        className="text-center max-w-2xl mx-auto mb-14"
+        className="text-center max-w-2xl mx-auto mb-10 sm:mb-14"
       >
-        <h2 className="text-2xl md:text-3xl tracking-[0.1em] font-semibold text-[#2f4f3f]">
+        <h2 className="text-xl sm:text-2xl md:text-3xl tracking-[0.1em] font-semibold text-[#2f4f3f]">
           OUR PRODUCT CATEGORIES
         </h2>
 
-        <div className="w-20 h-[1px] bg-[#2f4f3f]/30 mx-auto mt-4"></div>
+        <div className="w-16 sm:w-20 h-[1px] bg-[#2f4f3f]/30 mx-auto mt-3 sm:mt-4"></div>
 
-        <p className="mt-4 text-sm text-[#2f4f3f]/80 leading-relaxed">
+        <p className="mt-3 sm:mt-4 text-xs sm:text-sm text-[#2f4f3f]/80 leading-relaxed px-2 sm:px-0">
           Discover our curated collection of organic, Ayurvedic, and
           eco-friendly wellness products designed to support a healthier
           lifestyle.
@@ -78,22 +78,22 @@ export default function ProductCategories() {
         variants={container}
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true, amount: 0.6 }}
-        className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        viewport={{ once: true, amount: 0.4 }}
+        className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
       >
         {categories.map((cat, index) => (
           <motion.div
             key={index}
             variants={item}
-            whileHover={{ y: -8 }}
+            whileHover={{ y: -6 }}
             className="relative group overflow-hidden cursor-pointer"
           >
             <motion.img
               src={cat.image}
               alt={cat.name}
-              className="w-full h-[260px] object-cover"
-              whileHover={{ scale: 1.1 }}
-              transition={{ duration: 0.6 }}
+              className="w-full h-[200px] sm:h-[240px] md:h-[260px] object-cover"
+              whileHover={{ scale: 1.08 }}
+              transition={{ duration: 0.5 }}
             />
 
             {/* Overlay */}
@@ -102,7 +102,7 @@ export default function ProductCategories() {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-white text-md tracking-[0.1em] font-semibold"
+                className="text-white text-sm sm:text-md tracking-[0.1em] font-semibold text-center px-2"
               >
                 {cat.name}
               </motion.h3>
