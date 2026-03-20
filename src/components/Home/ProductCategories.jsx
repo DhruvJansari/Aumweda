@@ -22,7 +22,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 // ─── How many viewport-heights each page flip "costs" in scroll ────────────
-const SCROLL_FACTOR = 1.2; // total outer height = TOTAL * SCROLL_FACTOR * 100vh
+const SCROLL_FACTOR = 1; // total outer height = TOTAL * SCROLL_FACTOR * 100vh
 
 // ─── SVG Icons ─────────────────────────────────────────────────────────────
 const IconOrganicFood = () => (
@@ -588,7 +588,7 @@ function PageBody({ cat, idx }) {
           fontFamily: "'Cormorant Garamond', serif",
           fontStyle: "italic",
           fontSize: "clamp(10px, 1.2vw, 18px)",
-          color: "rgba(47,79,63,100)",
+          color: "rgba(47,79,63,50)",
           lineHeight: 1.65,
           flex: 1,
           overflow: "hidden",
@@ -619,7 +619,7 @@ function PageBody({ cat, idx }) {
             fontFamily: "'Cinzel', serif",
             fontSize: "5.5px",
             letterSpacing: "0.38em",
-            color: "rgba(47,79,63,0.28)",
+            color: "rgba(47,79,63,28)",
             textTransform: "uppercase",
           }}
         >
@@ -811,7 +811,7 @@ export default function ProductCategories() {
         gsap.to(el, {
           opacity: 0,
           y: i < activeIdx ? -18 : 22,
-          duration: 0.28,
+          duration: 0,
           ease: "power2.in",
         });
       }

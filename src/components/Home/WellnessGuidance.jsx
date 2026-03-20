@@ -280,7 +280,7 @@ export default function WellnessGuidance() {
           <div className="overflow-hidden" style={{ height: "650px" }}>
             <img
               ref={imgRef}
-              src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?q=80&w=1600&auto=format&fit=crop"
+              src="https://images.unsplash.com/photo-1568405594151-c382f8fe9fc6?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
               alt="Wellness Guidance"
               className="w-full object-cover"
               style={{ height: "calc(100% + 100px)", marginTop: "-40px" }}
